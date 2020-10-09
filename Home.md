@@ -10,4 +10,6 @@ Here we simply assume that if the bus is within 30 meters to the billboard, then
 
 ## How to express this as a database query ? 
 Well, first we need a database !
+From the location tracking device in the bus, let it be GPS, we get the following sequence of points, each with a timestamp.
+![Input GPS](https://drive.google.com/file/d/14saLLtbvclGsM3nLiTOT4ko0zdF27K6q/view?usp=sharing)  
  
