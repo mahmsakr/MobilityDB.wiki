@@ -12,4 +12,19 @@ Here we simply assume that if the bus is within 30 meters to the billboard, then
 Well, first we need a database !
 From the location tracking device in the bus, let it be GPS, we get the following sequence of points, each with a timestamp.
 ![Input GPS](https://drive.google.com/file/d/14saLLtbvclGsM3nLiTOT4ko0zdF27K6q/view?usp=sharing)  
+So let's create a simple PostGIS schema that has two tables as follows:
+
+
+CREATE TABLE gps(
+  id int,
+  t timestamp,
+  geom geometry(Point, 3812));
+
+CREATE TABLE billboard(
+  id int,
+  geom geometry(Point, 3812));
+
+Belgian Lambert 2008. 
+
+CREATE INDEX sidx_gps_geom ON gps USING gist(geom);
  
